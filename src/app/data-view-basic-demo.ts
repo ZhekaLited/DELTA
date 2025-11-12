@@ -1,6 +1,5 @@
 import {Component, HostListener} from '@angular/core';
 import {ImportsModule} from './imports';
-import {ProductService} from '@/service/productservice';
 import * as Highcharts from 'highcharts';
 
 @Component({
@@ -8,8 +7,7 @@ import * as Highcharts from 'highcharts';
     templateUrl: './data-view-basic-demo.html',
     styleUrl: './data-view-basic-demo.scss',
     standalone: true,
-    imports: [ImportsModule],
-    providers: [ProductService]
+    imports: [ImportsModule]
 })
 export class DataViewBasicDemo {
     financeData = [

@@ -100,7 +100,6 @@ import { DrawerModule } from 'primeng/drawer';
 import { KeyFilterModule } from 'primeng/keyfilter';
 import { ThemeSwitcher } from './themeswitcher';
 
-import { ProductService } from '@/service/productservice';
 import {Popover} from "primeng/popover";
 
 @NgModule({
@@ -311,6 +310,6 @@ import {Popover} from "primeng/popover";
     AutoFocusModule,
     OverlayBadgeModule,
           ],
-      providers: [ ProductService ]
+      providers: [ ]
     })
     export class ImportsModule {}
