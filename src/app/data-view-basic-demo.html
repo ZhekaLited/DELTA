@@ -1,0 +1,57 @@
+<div class="table-wrapper">
+    <table class="w-full text-sm border-gray-50" style="border-collapse: separate; border-spacing: 8px;">
+        <thead>
+        <tr>
+            <th class="px-4 py-2 bg-gray-100 font-normal">Показатель</th>
+            <th class="px-4 py-2 bg-blue-100 font-normal">Текущий день</th>
+            <th class="px-4 py-2 bg-gray-100 font-normal">Вчера</th>
+            <th class="px-4 py-2 bg-gray-100 font-normal">Этот день недели</th>
+        </tr>
+        </thead>
+        <tbody>
+        <ng-container *ngFor="let row of financeData; let i = index">
+            <ng-container *ngIf="selectedIndex === i">
+                <tr>
+                    <td colspan="4" class="p-0">
+                        <div id="chart-container-{{i}}" class="ml-7 w-[45rem] h-[20rem]"></div>
+                    </td>
+                </tr>
+            </ng-container>
+            <tr
+                    (click)="selectRow(row, i)"
+                    [class.highlight]="row.name === 'Выручка, руб'"
+                    class="bg-gray-100">
+                <td class="px-4 py-2 bg-gray-100">{{ row.name }}</td>
+                <td class="px-4 py-2 w-36 text-right bg-blue-100">{{ row.today }}</td>
+
+                <td class="px-4 py-2 text-right w-36" [ngClass]="{
+                  'bg-green-100': row.change > 0,
+                  'bg-red-100': row.change < 0,
+                  'bg-gray-100': row.change === 0
+                }">
+                    <div class="inline-flex justify-end items-center gap-2">
+                        <span>{{ row.yesterday }}</span>
+                        <span
+                                class="px-2 py-1 font-semibold rounded"
+                                [ngClass]="{
+                  'bg-green-100 text-green-800': row.change > 0,
+                  'bg-red-100 text-red-800': row.change < 0,
+                  'bg-gray-100 text-gray-800': row.change === 0
+                }">
+                {{ row.change }}%
+              </span>
+                    </div>
+                </td>
+
+                <td class="px-4 py-2 w-36 text-right" [ngClass]="{
+                  'bg-green-100': row.change > 0,
+                  'bg-red-100': row.change < 0,
+                  'bg-gray-100': row.change === 0}">{{ row.weekday }}
+                </td>
+            </tr>
+        </ng-container>
+        </tbody>
+    </table>
+
+    <div id="chart-container" class="mt-4"></div>
+</div>

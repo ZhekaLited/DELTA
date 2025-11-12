@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import "primeicons/primeicons.css";
+@import "primeflex/primeflex.css";
+
+:root {
+  --body-bg: var(--p-surface-50);
+  --body-text-color: var(--p-surface-900);
+  --card-border: 1px solid var(--border-color);
+  --card-bg: var(--p-surface-0);
+  --border-color: var(--p-surface-200);
+  --text-color: var(--p-surface-700);
+  --overlay-background: #ffffff;
+}
+
+:root[class='p-dark'] {
+  --body-bg: var(--p-surface-950);
+  --body-text-color: var(--p-surface-50);
+  --card-border: 1px solid transparent;
+  --card-bg: var(--p-surface-900);
+  --border-color: rgba(255, 255, 255, 0.1);
+  --text-color: var(--p-surface-0);
+  --overlay-background: var(--p-surface-900);
+}
+
+:root {
+  --p-button-secondary-bg: #d8e9f9;
+  --p-button-secondary-border-color: #b0bec5;
+  --p-button-secondary-text-color: #37474f;
+
+  --p-button-outlined-secondary-bg: transporant;
+
+  --p-button-secondary-hover-bg: #d8e9f9;
+  --p-button-secondary-hover-border-color: #d8e9f9;
+  --p-button-secondary-hover-text-color: #0d47a1;
+
+  --p-button-outlined-secondary-hover-bg: #d8e9f9;
+  --p-button-outlined-secondary-border-hover-color: #6e7985;
+  --p-button-outlined-secondary-hover-color: #000000;
+
+  --p-inputtext-focus-border-color: #000000;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+.card {
+  background: var(--card-bg);
+  border: var(--card-border);
+  padding: 2rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.p-button .animated {
+  transition: transform 0.3s ease;
+}
+
+.p-button:hover .animated {
+  transform: scale(1.05);
+}
+
+.p-button.p-button-secondary {
+  background: var(--p-button-secondary-bg);
+  border: 1px solid var(--p-button-secondary-border-color);
+  color: var(--p-button-secondary-text-color);
+}
+
+.p-button.p-button-secondary.p-button-outlined {
+  background: var(--p-button-outlined-secondary-bg);
+  border: 1px solid #acbdc5;
+}
+
+.p-button.p-button-secondary:hover {
+  background: var(--p-button-secondary-hover-bg);
+  border-color: var(--p-button-secondary-hover-border-color);
+  color: var(--p-button-secondary-hover-text-color);
+}
+
+.p-button.p-button.p-button-secondary:not(:disabled):hover {
+  background: var(--p-button-outlined-secondary-hover-bg);
+  border-color: var(--p-button-outlined-secondary-border-hover-color);
+  color: var(--p-button-outlined-secondary-hover-color);
+}
+
+.p-button.p-button-outlined.p-button-secondary:not(:disabled):active {
+  background: var(--p-button-outlined-secondary-hover-bg);
+  border-color: var(--p-button-outlined-secondary-border-hover-color);
+  color: var(--p-button-outlined-secondary-hover-color);
+}
+
+.p-inputtext.p-inputtext:enabled:focus {
+  border-color: black;
+  box-shadow: var(--p-inputtext-focus-ring-shadow);
+  outline: var(--p-inputtext-focus-ring-width) var(--p-inputtext-focus-ring-style) var(--p-inputtext-focus-ring-color);
+  outline-offset: var(--p-inputtext-focus-ring-offset);
+}

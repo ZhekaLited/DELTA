@@ -1,0 +1,28 @@
+.table-wrapper {
+  max-width: 960px;
+  margin: 4rem auto;
+  background: #fff;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+ td {
+  padding: 10px 14px;
+  text-align: center;
+  cursor: pointer;
+}
+
+tr:hover {
+  background-color: #e6f7ff;
+}
+
+.highlight {
+  background-color: #e8f4ff;
+}
+
